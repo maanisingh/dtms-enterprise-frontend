@@ -9,38 +9,126 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as IndustriesRouteImport } from './routes/industries'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as IndustriesEnergyLiveRouteImport } from './routes/industries/energy-live'
+import { Route as IndustriesEnergyRouteImport } from './routes/industries/energy'
 
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndustriesRoute = IndustriesRouteImport.update({
+  id: '/industries',
+  path: '/industries',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const IndustriesEnergyLiveRoute = IndustriesEnergyLiveRouteImport.update({
+  id: '/energy-live',
+  path: '/energy-live',
+  getParentRoute: () => IndustriesRoute,
+} as any)
+const IndustriesEnergyRoute = IndustriesEnergyRouteImport.update({
+  id: '/energy',
+  path: '/energy',
+  getParentRoute: () => IndustriesRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/industries': typeof IndustriesRouteWithChildren
+  '/login': typeof LoginRoute
+  '/settings': typeof SettingsRoute
+  '/industries/energy': typeof IndustriesEnergyRoute
+  '/industries/energy-live': typeof IndustriesEnergyLiveRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/industries': typeof IndustriesRouteWithChildren
+  '/login': typeof LoginRoute
+  '/settings': typeof SettingsRoute
+  '/industries/energy': typeof IndustriesEnergyRoute
+  '/industries/energy-live': typeof IndustriesEnergyLiveRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/industries': typeof IndustriesRouteWithChildren
+  '/login': typeof LoginRoute
+  '/settings': typeof SettingsRoute
+  '/industries/energy': typeof IndustriesEnergyRoute
+  '/industries/energy-live': typeof IndustriesEnergyLiveRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/industries'
+    | '/login'
+    | '/settings'
+    | '/industries/energy'
+    | '/industries/energy-live'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/industries'
+    | '/login'
+    | '/settings'
+    | '/industries/energy'
+    | '/industries/energy-live'
+  id:
+    | '__root__'
+    | '/'
+    | '/industries'
+    | '/login'
+    | '/settings'
+    | '/industries/energy'
+    | '/industries/energy-live'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  IndustriesRoute: typeof IndustriesRouteWithChildren
+  LoginRoute: typeof LoginRoute
+  SettingsRoute: typeof SettingsRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries': {
+      id: '/industries'
+      path: '/industries'
+      fullPath: '/industries'
+      preLoaderRoute: typeof IndustriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,11 +136,42 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/industries/energy-live': {
+      id: '/industries/energy-live'
+      path: '/energy-live'
+      fullPath: '/industries/energy-live'
+      preLoaderRoute: typeof IndustriesEnergyLiveRouteImport
+      parentRoute: typeof IndustriesRoute
+    }
+    '/industries/energy': {
+      id: '/industries/energy'
+      path: '/energy'
+      fullPath: '/industries/energy'
+      preLoaderRoute: typeof IndustriesEnergyRouteImport
+      parentRoute: typeof IndustriesRoute
+    }
   }
 }
 
+interface IndustriesRouteChildren {
+  IndustriesEnergyRoute: typeof IndustriesEnergyRoute
+  IndustriesEnergyLiveRoute: typeof IndustriesEnergyLiveRoute
+}
+
+const IndustriesRouteChildren: IndustriesRouteChildren = {
+  IndustriesEnergyRoute: IndustriesEnergyRoute,
+  IndustriesEnergyLiveRoute: IndustriesEnergyLiveRoute,
+}
+
+const IndustriesRouteWithChildren = IndustriesRoute._addFileChildren(
+  IndustriesRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  IndustriesRoute: IndustriesRouteWithChildren,
+  LoginRoute: LoginRoute,
+  SettingsRoute: SettingsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

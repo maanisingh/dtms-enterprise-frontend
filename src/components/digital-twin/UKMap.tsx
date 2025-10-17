@@ -91,7 +91,7 @@ export default function UKMap({ center, incidents = [], weatherOverlay }: UKMapP
           }).addTo(map).bindPopup(`
             <div style="color: #1e293b;">
               <div style="font-weight: 600; margin-bottom: 4px;">
-                ${warning.severity.toUpperCase()} Weather Warning
+                ${warning.severity?.toUpperCase() || 'UNKNOWN'} Weather Warning
               </div>
               <div style="font-size: 12px;">${warning.type}: ${warning.area}</div>
             </div>

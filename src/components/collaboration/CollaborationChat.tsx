@@ -1,6 +1,6 @@
 /**
  * Multi-User Collaboration Chat
- * WebSocket-powered real-time collaboration for crisis response teams
+ * WebSocket-powered real-time collaboration for enterprise teams
  */
 
 import React, { useState, useEffect, useRef } from 'react'
@@ -80,12 +80,12 @@ export const CollaborationChat: React.FC<CollaborationChatProps> = ({
       if (event.type === 'user.action' && event.data.action === 'user_joined') {
         const user: User = event.data.user
         setOnlineUsers(prev => [...prev.filter(u => u.id !== user.id), user])
-        addSystemMessage(`${user.username} joined the crisis response team`)
+        addSystemMessage(`${user.username} joined the team`)
       }
 
       if (event.type === 'user.action' && event.data.action === 'user_left') {
         setOnlineUsers(prev => prev.filter(u => u.id !== event.data.userId))
-        addSystemMessage(`${event.data.username} left the crisis response team`)
+        addSystemMessage(`${event.data.username} left the team`)
       }
 
       if (event.type === 'user.action' && event.data.action === 'typing') {
@@ -224,7 +224,7 @@ export const CollaborationChat: React.FC<CollaborationChatProps> = ({
       {/* Header */}
       <div className="chat-header">
         <div className="header-left">
-          <h3>Crisis Response Team Chat</h3>
+          <h3>Enterprise Team Collaboration</h3>
           <span className={`status-indicator ${connectionStatus}`}>
             {connectionStatus === 'connected' ? '● Connected' : '○ Connecting...'}
           </span>
@@ -245,7 +245,7 @@ export const CollaborationChat: React.FC<CollaborationChatProps> = ({
                   className="user-avatar"
                   style={{ background: getRoleColor(user.role) }}
                 >
-                  {user.username.charAt(0).toUpperCase()}
+                  {user.username?.charAt(0)?.toUpperCase() || 'U'}
                 </div>
                 <div className="user-info">
                   <div className="user-name">{user.username}</div>
@@ -259,14 +259,14 @@ export const CollaborationChat: React.FC<CollaborationChatProps> = ({
           {/* Quick Commands */}
           <div className="quick-commands">
             <h4>Quick Commands</h4>
-            <button onClick={() => sendCommandMessage('/deploy Army')}>
-              Deploy Army
+            <button onClick={() => sendCommandMessage('/alert high priority')}>
+              Send Alert
             </button>
-            <button onClick={() => sendCommandMessage('/evacuate 10km radius')}>
-              Order Evacuation
+            <button onClick={() => sendCommandMessage('/meeting request')}>
+              Request Meeting
             </button>
-            <button onClick={() => sendCommandMessage('/cobra meeting now')}>
-              Convene COBRA
+            <button onClick={() => sendCommandMessage('/status update')}>
+              Status Update
             </button>
           </div>
         </div>

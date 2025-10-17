@@ -38,7 +38,7 @@ export function useSimulation() {
       setAiThinking('Analyzing scenario with natural language AI...')
       setStatus('Processing natural language input...')
 
-      const nlpResponse = await axios.post('http://localhost:11435/api/generate', {
+      const nlpResponse = await axios.post('/api/dtms/ollama/api/generate', {
         model: 'llama3.2:3b-instruct-q4_K_M',
         prompt: `You are a crisis analysis AI. Extract key information from this UK emergency scenario:
 "${scenario}"
@@ -68,7 +68,7 @@ Only return valid JSON, no other text.`,
       setAiThinking('Running machine learning predictions and causal analysis...')
       setStatus('ML Analytics: Predicting casualties and resource requirements...')
 
-      const mlResponse = await axios.post('http://localhost:8002/api/predict/impact', {
+      const mlResponse = await axios.post('/api/dtms/ml/api/predict/impact', {
         hazard_type: parsed.eventType || 'storm',
         magnitude: parsed.severity * 20, // Scale severity 1-5 to magnitude 20-100
         location: { lat: locationData.lat, lon: locationData.lng },
@@ -80,7 +80,7 @@ Only return valid JSON, no other text.`,
       setAiThinking('Multi-agent system: 5 specialist AIs collaborating on response plan...')
       setStatus('AI Orchestrator: Generating multi-agency action plan...')
 
-      const agentResponse = await axios.post('http://localhost:8003/api/analyze', {
+      const agentResponse = await axios.post('/api/dtms/ai/api/analyze', {
         prompt: `Analyze this UK crisis and generate multi-agency response brief:\n\nScenario: ${scenario}\n\nLocation: ${locationData.name}\n\nPredictions:\n- Casualties: ${mlResponse.data.prediction?.estimated_casualties || 'Unknown'}\n- Infrastructure Damage: ${mlResponse.data.prediction?.infrastructure_damage_percent || 'Unknown'}%\n- Economic Impact: $${(mlResponse.data.prediction?.economic_impact_usd || 0) / 1000000}M\n\nProvide strategic recommendations for Gold Commander, Scientific Advisor, Logistics, Media, and Legal teams.`,
         task: {
           id: `crisis-${Date.now()}`,

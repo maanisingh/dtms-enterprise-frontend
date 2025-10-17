@@ -243,7 +243,7 @@ export function TweetAnalysisCard({ tweet, index, className, user_id, onDelete }
                               tweet.risk_level === 'medium' && 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200',
                               tweet.risk_level === 'high' && 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200'
                             )}>
-                              {tweet.risk_level.toUpperCase()}
+                              {tweet.risk_level?.toUpperCase() || 'UNKNOWN'}
                             </span>
                           )}
                           {tweet.risk_score !== undefined && (

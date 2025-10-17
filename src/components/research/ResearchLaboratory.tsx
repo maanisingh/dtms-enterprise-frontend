@@ -29,7 +29,7 @@ export const ResearchLaboratory: React.FC<ResearchLabProps> = ({
     {
       id: 'cell-1',
       type: 'markdown',
-      content: '# DTMS Enterprise Research Laboratory\n\nAnalyze crisis data using Python, R, or SQL',
+      content: '# DTMS Enterprise Research Laboratory\n\nAnalyze enterprise data using Python, R, or SQL',
       status: 'idle'
     },
     {
